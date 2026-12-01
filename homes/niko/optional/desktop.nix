@@ -331,60 +331,58 @@
     };
   };
 
-  home.file.".local/share/noctalia/plugins/niko-power-heat/plugin.toml".text =
-    ''
-      id = "niko/power-heat"
-      name = "Power and heat"
-      version = "1.0.0"
-      plugin_api = 23
-      author = "niko"
-      license = "MIT"
-      description = "Shows battery power consumption and CPU temperature."
-      tags = ["power", "temperature", "battery"]
+  home.file.".local/share/noctalia/plugins/niko-power-heat/plugin.toml".text = ''
+    id = "niko/power-heat"
+    name = "Power and heat"
+    version = "1.0.0"
+    plugin_api = 23
+    author = "niko"
+    license = "MIT"
+    description = "Shows battery power consumption and CPU temperature."
+    tags = ["power", "temperature", "battery"]
 
-      [[widget]]
-      id = "power_heat"
-      entry = "widget.luau"
-    '';
-  home.file.".local/share/noctalia/plugins/niko-power-heat/widget.luau".text =
-    ''
-      local powerWatts = nil
-      local temperatureC = nil
+    [[widget]]
+    id = "power_heat"
+    entry = "widget.luau"
+  '';
+  home.file.".local/share/noctalia/plugins/niko-power-heat/widget.luau".text = ''
+    local powerWatts = nil
+    local temperatureC = nil
 
-      local function readBatteryPower()
-          for index = 0, 3 do
-              local path = "/sys/class/power_supply/BAT" .. tostring(index) .. "/power_now"
-              local raw = noctalia.readFile(path)
-              if raw ~= nil then
-                  local microwatts = tonumber(raw)
-                  if microwatts ~= nil and microwatts > 0 then
-                      return microwatts / 1000000
-                  end
-              end
-          end
-          return nil
-      end
+    local function readBatteryPower()
+        for index = 0, 3 do
+            local path = "/sys/class/power_supply/BAT" .. tostring(index) .. "/power_now"
+            local raw = noctalia.readFile(path)
+            if raw ~= nil then
+                local microwatts = tonumber(raw)
+                if microwatts ~= nil and microwatts > 0 then
+                    return microwatts / 1000000
+                end
+            end
+        end
+        return nil
+    end
 
-      local function updateValues()
-          powerWatts = readBatteryPower()
+    local function updateValues()
+        powerWatts = readBatteryPower()
 
-          local stats = noctalia.systemStats()
-          temperatureC = stats and stats.cpu and stats.cpu.tempC or nil
-      end
+        local stats = noctalia.systemStats()
+        temperatureC = stats and stats.cpu and stats.cpu.tempC or nil
+    end
 
-      local function render()
-          local power = powerWatts and string.format("%.1f W", powerWatts) or "AC"
-          local temperature = temperatureC and string.format("%.0f°C", temperatureC) or "--°C"
+    local function render()
+        local power = powerWatts and string.format("%.1f W", powerWatts) or "AC"
+        local temperature = temperatureC and string.format("%.0f°C", temperatureC) or "--°C"
 
-          barWidget.setGlyph("temperature")
-          barWidget.setText(power .. " · " .. temperature)
-          barWidget.setTooltip("Battery power: " .. power .. "\nCPU temperature: " .. temperature)
-      end
+        barWidget.setGlyph("temperature")
+        barWidget.setText(power .. " · " .. temperature)
+        barWidget.setTooltip("Battery power: " .. power .. "\nCPU temperature: " .. temperature)
+    end
 
-      function update()
-          noctalia.setUpdateInterval(2000)
-          updateValues()
-          render()
-      end
-    '';
+    function update()
+        noctalia.setUpdateInterval(2000)
+        updateValues()
+        render()
+    end
+  '';
 }
