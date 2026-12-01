@@ -18,6 +18,7 @@
 │   │   └── optional/      # Feature flags (imported per-host)
 │   │       ├── docker.nix
 │   │       ├── niri.nix
+│   │       ├── umbriel.nix
 │   │       └── filemanager.nix
 │   ├── gom/               # ThinkPad T14s (desktop + dev)
 │   ├── boldan/            # Server
@@ -29,7 +30,7 @@
 │   │   ├── shell.nix
 │   │   └── shell/         # Fish config & tools
 │   ├── optional/          # Feature flags (imported per-host)
-│   │   ├── desktop.nix    # Niri, Noctalia, etc
+│   │   ├── desktop.nix    # Niri/Umbriel, Noctalia, Vicinae, etc
 │   │   ├── dev.nix        # Work tools
 │   │   └── desktop/
 │   ├── gom.nix            # Host-specific imports
@@ -75,7 +76,7 @@ nix flake show
   - User setup and shell
   
 - **Optional**: Feature flags enabled per host
-  - Desktop environments (Niri)
+  - Desktop environments (Niri, Umbriel)
   - Development tools
   - Optional services (docker, printing)
 
@@ -90,9 +91,18 @@ Example `hosts/gom/default.nix`:
 imports = [
   ../common/global
   ../common/optional/niri.nix
+  ../common/optional/umbriel.nix
   ../common/optional/docker.nix
 ];
 ```
+
+### Wayland sessions
+Niri and Umbriel are both installed and configured, so either can be selected at login.
+The Umbriel NixOS and Home Manager modules come from `inputs.umbriel`. Its NixOS module
+installs the upstream package, which is fetched from `umbriel.cachix.org`; the Home
+Manager module reuses that package instead of installing a second copy. To use only one
+compositor, remove the other's import from the host and its config from
+`homes/niko/optional/desktop.nix`.
 
 ## Home Manager
 

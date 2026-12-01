@@ -1,4 +1,4 @@
-# Desktop environment (Niri, Noctalia, etc)
+# Desktop environment (Niri, Noctalia, Vicinae, etc)
 {
   pkgs,
   inputs,
@@ -52,6 +52,12 @@
   programs.ghostty = {
     enable = true;
     enableFishIntegration = true;
+  };
+
+  programs.vicinae = {
+    enable = true;
+    systemd.enable = true;
+    systemd.autoStart = true;
   };
 
   programs.noctalia = {
@@ -160,7 +166,7 @@
       dock = {
         enabled = true;
         background_opacity = 0.66;
-        launcher_position = "start";
+        launcher_position = "none";
         auto_hide = true;
         reserve_space = false;
       };

@@ -98,12 +98,13 @@ _: {
 
         "Mod+T".spawn = [ "ghostty" ];
         "Mod+E".spawn = [ "thunar" ];
-        "Mod+Space".spawn = [
-          "noctalia"
-          "msg"
-          "panel-toggle"
-          "launcher"
-        ];
+        "Mod+Space" = {
+          _props.repeat = false;
+          spawn = [
+            "vicinae"
+            "toggle"
+          ];
+        };
         "Mod+V".spawn = [
           "noctalia"
           "msg"
