@@ -1,9 +1,6 @@
 { pkgs, ... }:
 {
-  imports = [
-    ./shell/fish.nix
-    ./ai.nix
-  ];
+  imports = [ ./shell/fish.nix ];
 
   home.packages = with pkgs; [
     wget

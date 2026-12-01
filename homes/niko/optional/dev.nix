@@ -1,6 +1,9 @@
 { pkgs, ... }:
 {
-  imports = [ ./dev/vscode.nix ];
+  imports = [
+    ./dev/vscode.nix
+    ./dev/ai.nix
+  ];
   home = {
     packages = with pkgs; [
       slack
