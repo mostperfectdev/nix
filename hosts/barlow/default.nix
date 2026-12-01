@@ -5,6 +5,7 @@
     ./hardware-configuration.nix
     ../common/global
     ../common/optional/niri.nix
+    ../common/optional/umbriel.nix
     ../common/optional/filemanager.nix
     ../common/optional/docker.nix
     inputs.nixos-hardware.nixosModules.common-cpu-amd

@@ -7,7 +7,9 @@
 }:
 {
   imports = [
+    inputs.umbriel.homeModules.default
     ./desktop/niri.nix
+    ./desktop/umbriel.nix
     ./desktop/applications.nix
   ];
 
@@ -65,7 +67,8 @@
         avatar_path = "${config.home.homeDirectory}/.face";
         corner_radius_scale = 0.8;
         password_style = "random";
-        niri_overview_type_to_launch_enabled = true;
+        niri_overview_type_to_launch_enabled = false;
+        umbriel_overview_type_to_launch_enabled = false;
         launch_apps_as_systemd_services = true;
 
         panel = {
@@ -93,6 +96,7 @@
           "pywalfox"
           "zenBrowser"
           "code"
+          "umbriel"
         ];
       };
 
