@@ -88,6 +88,7 @@
   networking.firewall.allowedTCPPorts = [
     3000
     3030
+    44015
   ];
 
   services.printing.enable = true;
